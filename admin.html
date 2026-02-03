@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body style="background: url(cov1.jpg)top left,url(cov5.jpg)center center/cover fixed;min-height: 100vh;margin: 0;">
+    <h1 style="text-align: center; color: lime;"><marquee>Admin Panel - Add Product</marquee></h1>
+    <div id="container" style="background-color: rgb(211, 230, 184); width: 20%;max-width: 1200px;margin: auto;padding: 20px;box-sizing: border-box;">
+    <form onsubmit="addProduct(event)">
+        <input type="text" id="name" placeholder="Product Name" required><br><br>
+        <select id="category">
+            <option value="phone">Phone</option>
+            <option value="watch">Watch</option>
+        </select><br><br>
+        <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="unisex">Unisex</option>
+        </select><br><br>
+        <input type="text" id="brand" placeholder="Brand"><br><br>
+        <input type="number" id="price" placeholder="Price" step="0.01"><br><br>
+        <input type="number" id="quantity" placeholder="Quantity"><br><br>
+        <textarea id="description" placeholder="Description"></textarea><br><br>
+        <button type="submit">Add Product</button>
+    </form>
+  </div>
+    <h2>All Products</h2>
+    <div id="products-list"></div>
+
+    <script>
+        // Load all products
+        function loadAllProducts() {
+            fetch('http://localhost/phones_store/backend/products.php?all')
+                .then(response => response.json())
+                .then(products => {
+                    let html = '<table border="1" style="width:100%">';
+                    html += '<tr><th>ID</th><th>Name</th><th>Price</th><th>Action</th></tr>';
+                    
+                    products.forEach(product => {
+                        html += `
+                            <tr>
+                                <td>${product.id}</td>
+                                <td>${product.name}</td>
+                                <td>$${product.price}</td>
+                                <td>
+                                    <button onclick="editProduct(${product.id})">Edit</button>
+                                    <button onclick="deleteProduct(${product.id})">Delete</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    html += '</table>';
+                    document.getElementById('products-list').innerHTML = html;
+                });
+        }
+        
+        // Add new product
+        function addProduct(event) {
+            event.preventDefault();
+            
+            const product = {
+                name: document.getElementById('name').value,
+                category: document.getElementById('category').value,
+                gender: document.getElementById('gender').value,
+                brand: document.getElementById('brand').value,
+                price: document.getElementById('price').value,
+                quantity: document.getElementById('quantity').value,
+                description: document.getElementById('description').value
+            };
+            
+            const formData = new FormData();
+            for (const key in product) {
+                formData.append(key, product[key]);
+            }
+            
+            fetch('http://localhost/phones_store/backend/products.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(result => {
+                alert(result);
+                loadAllProducts();
+            });
+        }
+        
+        // Delete product
+        function deleteProduct(id) {
+            if (confirm('Are you sure?')) {
+                fetch('http://localhost/phones_store/backend/products.php', {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `id=${id}`
+                })
+                .then(response => response.text())
+                .then(result => {
+                    alert(result);
+                    loadAllProducts();
+                });
+            }
+        }
+        
+        // Load products on page load
+        loadAllProducts();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phone & Watch Store</title>
+    <style>
+        /* SIMPLE CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial; background: #f5f5f5; }
+        
+        /* Navigation */
+        nav {
+            background: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        nav a { color: white; text-decoration: none; margin: 0 10px; }
+        
+        /* Products Grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product-card img { max-width: 100%; height: 150px; object-fit: cover; }
+        
+        /* Buttons */
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn:hover { background: #0056b3; }
+        
+        /* Gender Tags */
+        .gender-male { background: blue; color: white; padding: 2px 8px; border-radius: 10px; }
+        .gender-female { background: pink; color: white; padding: 2px 8px; border-radius: 10px; }
+        .gender-unisex { background: purple; color: white; padding: 2px 8px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIMPLE NAVIGATION -->
+    <nav>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cartegories</a>
+        </div>
+        <div id="user-menu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div style="background: linear-gradient(45deg, #007bff, #6610f2); color: white; padding: 40px; text-align: center;">
+        <h1>Phones & Watches Store</h1>
+        <p>Best phones and watches for everyone</p>
+    </div>
+
+    <!-- GENDER FILTER -->
+     
+    <div style="padding: 20px; text-align: center;">
+        <button onclick="filterProducts('all')" class="btn">All</button>
+        <button onclick="filterProducts('male')" class="btn">Men</button>
+        <button onclick="filterProducts('female')" class="btn">Women</button>
+        <button onclick="filterProducts('unisex')" class="btn">Unisex</button>
+    </div>
+    <!-- PRODUCTS WILL BE LOADED HERE -->
+    <div id="products-container" class="products">
+        <!-- Products loaded by JavaScript -->
+    </div>
+
+    <!-- SIMPLE FOOTER -->
+    <footer style="background: #333; color: white; padding: 20px; text-align: center; margin-top: 40px;">
+        <p>&copy; 2024 Phone & Watch Store</p>
+    </footer>
+
+    <!-- INLINE JAVASCRIPT -->
+    <script>
+        // SIMPLE JAVASCRIPT CODE
+        const apiUrl = 'http://localhost/phones_store/backend/';
+        
+        // Load products on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            checkLoginStatus();
+        });
+        
+        // Load products from API
+        function loadProducts(gender = 'all') {
+            let url = apiUrl + 'products.php';
+            if (gender !== 'all') {
+                url += '?gender=' + gender;
+            }
+            
+            fetch(url)
+                .then(response => response.json())
+                .then(products => {
+                    displayProducts(products);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+        
+        // Display products
+        function displayProducts(products) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = `
+                    <div class="product-card">
+                        <div style="text-align: center;">
+                            <i class="fa-solid fa-${product.category === 'phone' ? 'mobile' : 'clock'}" 
+                               style="font-size: 50px; color: #666;"></i>
+                        </div>
+                        <h3>${product.name}</h3>
+                        <p>Brand: ${product.brand}</p>
+                        <p>Price: $${product.price}</p>
+                        <span class="gender-${product.gender}">
+                            ${product.gender}
+                        </span>
+                        <br><br>
+                        <button class="btn" onclick="addToCart(${product.id})">
+                            Add to Cart
+                        </button>
+                        <button class="btn" onclick="viewDetails(${product.id})">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                
+                container.innerHTML += productCard;
+            });
+        }
+        
+        // Filter products by gender
+        function filterProducts(gender) {
+            loadProducts(gender);
+        }
+        
+        // Add to cart
+        function addToCart(productId) {
+            const userId = localStorage.getItem('user_id');
+            
+            if (!userId) {
+                alert('Please login first!');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const data = {
+                user_id: userId,
+                product_id: productId,
+                quantity: 1
+            };
+            
+            fetch(apiUrl + 'cart.php', {
+                method: 'POST',
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                alert(result.message);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+        
+        // Check login status
+        function checkLoginStatus() {
+            const userId = localStorage.getItem('user_id');
+            const userName = localStorage.getItem('user_name');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (userId) {
+                userMenu.innerHTML = `
+                    Welcome, ${userName}!
+                    <a href="profile.html">Profile</a>
+                    <a href="orders.html">Orders</a>
+                    <a href="#" onclick="logout()">Logout</a>
+                `;
+            }
+        }
+        
+        // Logout
+        function logout() {
+            localStorage.removeItem('user_id');
+            localStorage.removeItem('user_name');
+            window.location.href = 'index.html';
+        }
+        
+        // View product details
+        function viewDetails(productId) {
+            window.location.href = 'product.html?id=' + productId;
+        }
+    </script>
+
+</body>
+</html>
