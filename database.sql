@@ -13,8 +13,8 @@ CREATE TABLE users (
 CREATE TABLE products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(200),
-    category VARCHAR(50), -- 'phone' au 'watch'
-    gender VARCHAR(20), -- 'male', 'female', 'unisex'
+    category VARCHAR(50),
+    gender VARCHAR(20), 
     brand VARCHAR(50),
     price DECIMAL(10,2),
     quantity INT,

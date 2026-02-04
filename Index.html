@@ -3,11 +3,11 @@
 <head>
     <title>Phone & Watch Store</title>
     <style>
-        /* SIMPLE CSS */
+       
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: Arial; background: #f5f5f5; }
         
-        /* Navigation */
+       
         nav {
             background: #333;
             color: white;
@@ -17,7 +17,7 @@
         }
         nav a { color: white; text-decoration: none; margin: 0 10px; }
         
-        /* Products Grid */
+        
         .products {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -25,7 +25,7 @@
             padding: 20px;
         }
         
-        /* Product Card */
+       
         .product-card {
             background: white;
             border-radius: 5px;
@@ -34,7 +34,7 @@
         }
         .product-card img { max-width: 100%; height: 150px; object-fit: cover; }
         
-        /* Buttons */
+        
         .btn {
             background: #007bff;
             color: white;
@@ -45,7 +45,7 @@
         }
         .btn:hover { background: #0056b3; }
         
-        /* Gender Tags */
+       
         .gender-male { background: blue; color: white; padding: 2px 8px; border-radius: 10px; }
         .gender-female { background: pink; color: white; padding: 2px 8px; border-radius: 10px; }
         .gender-unisex { background: purple; color: white; padding: 2px 8px; border-radius: 10px; }
@@ -53,7 +53,7 @@
 </head>
 <body>
 
-    <!-- SIMPLE NAVIGATION -->
+    
     <nav>
         <div>
             <a href="index.html">Home</a>
@@ -66,13 +66,13 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION -->
+    
     <div style="background: linear-gradient(45deg, #007bff, #6610f2); color: white; padding: 40px; text-align: center;">
         <h1>Phones & Watches Store</h1>
         <p>Best phones and watches for everyone</p>
     </div>
 
-    <!-- GENDER FILTER -->
+    
      
     <div style="padding: 20px; text-align: center;">
         <button onclick="filterProducts('all')" class="btn">All</button>
@@ -80,28 +80,28 @@
         <button onclick="filterProducts('female')" class="btn">Women</button>
         <button onclick="filterProducts('unisex')" class="btn">Unisex</button>
     </div>
-    <!-- PRODUCTS WILL BE LOADED HERE -->
+   
     <div id="products-container" class="products">
-        <!-- Products loaded by JavaScript -->
+       
     </div>
 
-    <!-- SIMPLE FOOTER -->
+    
     <footer style="background: #333; color: white; padding: 20px; text-align: center; margin-top: 40px;">
         <p>&copy; 2024 Phone & Watch Store</p>
     </footer>
 
-    <!-- INLINE JAVASCRIPT -->
+   
     <script>
-        // SIMPLE JAVASCRIPT CODE
+        
         const apiUrl = 'http://localhost/phones_store/backend/';
         
-        // Load products on page load
+     
         document.addEventListener('DOMContentLoaded', function() {
             loadProducts();
             checkLoginStatus();
         });
         
-        // Load products from API
+       
         function loadProducts(gender = 'all') {
             let url = apiUrl + 'products.php';
             if (gender !== 'all') {
@@ -118,7 +118,7 @@
                 });
         }
         
-        // Display products
+        
         function displayProducts(products) {
             const container = document.getElementById('products-container');
             container.innerHTML = '';
@@ -150,12 +150,12 @@
             });
         }
         
-        // Filter products by gender
+        
         function filterProducts(gender) {
             loadProducts(gender);
         }
         
-        // Add to cart
+      
         function addToCart(productId) {
             const userId = localStorage.getItem('user_id');
             
@@ -184,7 +184,7 @@
             });
         }
         
-        // Check login status
+        
         function checkLoginStatus() {
             const userId = localStorage.getItem('user_id');
             const userName = localStorage.getItem('user_name');
@@ -200,14 +200,14 @@
             }
         }
         
-        // Logout
+        
         function logout() {
             localStorage.removeItem('user_id');
             localStorage.removeItem('user_name');
             window.location.href = 'index.html';
         }
         
-        // View product details
+        
         function viewDetails(productId) {
             window.location.href = 'product.html?id=' + productId;
         }
