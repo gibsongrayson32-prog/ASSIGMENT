@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - Smart Tech Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        nav {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover { background: rgba(255,255,255,0.2); }
+        
+        .user-menu a {
+            color: #3498db;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        
+        .orders-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .orders-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .orders-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .order-id {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .order-date {
+            color: #666;
+        }
+        
+        .order-status {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-processing { background: #cce5ff; color: #004085; }
+        .status-shipped { background: #d1ecf1; color: #0c5460; }
+        .status-delivered { background: #d4edda; color: #155724; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+        
+        .order-items {
+            margin: 20px 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .item-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .item-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .item-details h4 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .order-total {
+            font-size: 1.4rem;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-view {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #2980b9;
+        }
+        
+        .btn-track {
+            background: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+        }
+        
+        .btn-track:hover {
+            background: #e9ecef;
+        }
+        
+        .empty-orders {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .empty-orders i {
+            font-size: 100px;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .empty-orders h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .empty-orders p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #555;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+        }
+        
+        .tab.active {
+            background: #3498db;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .order-footer {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .order-actions {
+                width: 100%;
+            }
+            
+            .action-btn {
+                flex: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="products.html"><i class="fas fa-store"></i> Products</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+        </div>
+        <div class="user-menu" id="user-menu">
+            <!-- Filled by JavaScript -->
+        </div>
+    </nav>
+
+    <div class="orders-header">
+        <h1>My Orders</h1>
+        <p>Track and manage your purchases</p>
+    </div>
+
+    <div class="orders-container">
+        <div class="tabs">
+            <button class="tab active" onclick="filterOrders('all')">All Orders</button>
+            <button class="tab" onclick="filterOrders('pending')">Pending</button>
+            <button class="tab" onclick="filterOrders('processing')">Processing</button>
+            <button class="tab" onclick="filterOrders('delivered')">Delivered</button>
+        </div>
+        
+        <div id="orders-list">
+            <!-- Orders loaded by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Smart Tech Store. All rights reserved.</p>
+        <p style="color: #bdc3c7; margin-top: 10px;">
+            <i class="fas fa-phone"></i> +255 123 456 789 | 
+            <i class="fas fa-envelope"></i> info@smarttechstore.com
+        </p>
+    </footer>
+
+    <script>
+        // Load config.js first
+        const configScript = document.createElement('script');
+        configScript.src = 'config.js';
+        document.head.appendChild(configScript);
+        
+        let allOrders = [];
+        let currentFilter = 'all';
+        
+        configScript.onload = function() {
+            initializeDemoData();
+            loadOrders();
+            updateUserMenu();
+            updateCartCount();
+        };
+        
+        function loadOrders() {
+            const user = UserManager.getCurrentUser();
+            
+            if (!user) {
+                showLoginPrompt();
+                return;
+            }
+            
+            allOrders = OrderManager.getOrders(user.id);
+            applyFilter();
+        }
+        
+        function applyFilter() {
+            let filteredOrders = [...allOrders];
+            
+            if (currentFilter !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.status === currentFilter);
+            }
+            
+            // Sort by date (newest first)
+            filteredOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            
+            displayOrders(filteredOrders);
+        }
+        
+        function displayOrders(orders) {
+            const container = document.getElementById('orders-list');
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="fas fa-box-open"></i>
+                        <h3>No orders found</h3>
+                        <p>You haven't placed any orders yet. Start shopping now!</p>
+                        <a href="products.html">
+                            <button class="action-btn btn-view" style="padding: 15px 30px; font-size: 1.1rem;">
+                                <i class="fas fa-store"></i> Browse Products
+                            </button>
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            orders.forEach(order => {
+                const orderCard = document.createElement('div');
+                orderCard.className = 'order-card';
+                
+                const orderDate = new Date(order.created_at);
+                const formattedDate = orderDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                const formattedTime = orderDate.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let itemsHtml = '';
+                let total = 0;
+                
+                order.items.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    itemsHtml += `
+                        <div class="order-item">
+                            <div class="item-info">
+                                <div class="item-icon">
+                                    <i class="fas fa-${item.product_category === 'phone' ? 'mobile-alt' : 'clock'}"></i>
+                                </div>
+                                <div class="item-details">
+                                    <h4>${item.product_name}</h4>
+                                    <div>Quantity: ${item.quantity}</div>
+                                </div>
+                            </div>
+                            <div class="item-price">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                    `;
+                });
+                
+                orderCard.innerHTML = `
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">Order #${order.id}</div>
+                            <div class="order-date">${formattedDate} at ${formattedTime}</div>
+                        </div>
+                        <div class="order-status status-${order.status}">
+                            ${order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </div>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${itemsHtml}
+                    </div>
+                    
+                    <div class="order-footer">
+                        <div class="order-total">Total: $${parseFloat(order.total_price).toFixed(2)}</div>
+                        <div class="order-actions">
+                            <button class="action-btn btn-view" onclick="viewOrderDetails(${order.id})">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <button class="action-btn btn-track" onclick="trackOrder(${order.id})">
+                                <i class="fas fa-shipping-fast"></i> Track Order
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(orderCard);
+            });
+        }
+        
+        function filterOrders(status) {
+            currentFilter = status;
+            
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            applyFilter();
+        }
+        
+        function viewOrderDetails(orderId) {
+            alert(`Order #${orderId} details\n\nIn a full application, this would show detailed order information including shipping address and payment details.`);
+            
+            // For demo purposes, show order details
+            const user = UserManager.getCurrentUser();
+            const order = OrderManager.getOrder(user.id, orderId);
+            
+            if (order) {
+                let details = `Order #${order.id}\n`;
+                details += `Date: ${new Date(order.created_at).toLocaleString()}\n`;
+                details += `Status: ${order.status}\n`;
+                details += `Total: $${order.total_price}\n`;
+                details += `Payment: ${order.shipping_info.paymentMethod}\n`;
+                details += `Shipping: ${order.shipping_info.address}, ${order.shipping_info.city}, ${order.shipping_info.country}\n\n`;
+                details += `Items:\n`;
+                
+                order.items.forEach(item => {
+                    details += `- ${item.product_name} x${item.quantity}: $${(item.price * item.quantity).toFixed(2)}\n`;
+                });
+                
+                alert(details);
+            }
+        }
+        
+        function trackOrder(orderId) {
+            alert(`Tracking Order #${orderId}\n\nIn a real application, this would show real-time tracking information with a map and delivery updates.`);
+        }
+        
+        function showLoginPrompt() {
+            const container = document.getElementById('orders-list');
+            container.innerHTML = `
+                <div class="empty-orders">
+                    <i class="fas fa-user-lock"></i>
+                    <h3>Please Login to View Orders</h3>
+                    <p>You need to be logged in to view your order history.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                        <a href="login.html">
+                            <button class="action-btn btn-view" style="padding: 15px 30px; font-size: 1.1rem;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </a>
+                        <a href="register.html">
+                            <button class="action-btn btn-track" style="padding: 15px 30px; font-size: 1.1rem;">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function updateUserMenu() {
+            const userMenu = document.getElementById('user-menu');
+            const user = UserManager.getCurrentUser();
+            
+            if (user) {
+                userMenu.innerHTML = `
+                    Welcome, ${user.name.split(' ')[0]}!
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                `;
+            } else {
+                userMenu.innerHTML = `
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                `;
+            }
+        }
+        
+        function updateCartCount() {
+            const user = UserManager.getCurrentUser();
+            if (!user) {
+                document.getElementById('cart-count').textContent = '0';
+                return;
+            }
+            
+            const cart = CartManager.getCart(user.id);
+            document.getElementById('cart-count').textContent = cart.item_count;
+        }
+        
+        function logout() {
+            UserManager.logout();
+            updateUserMenu();
+            updateCartCount();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Smart Tech Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .login-form {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+        
+        .forgot-password {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1f639b);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-admin {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            margin-top: 15px;
+        }
+        
+        .btn-admin:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+        }
+        
+        .login-footer a {
+            color: #3498db;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .demo-credentials {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .demo-credentials h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .demo-accounts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .demo-account {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        /* USER TYPE SELECTION STYLES */
+        .user-type-selection {
+            margin-bottom: 25px;
+        }
+        
+        .user-type-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .user-type-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: white;
+            color: #666;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .user-type-btn:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+        
+        .user-type-btn.active {
+            border-color: #3498db;
+            background: #3498db;
+            color: white;
+        }
+        
+        .user-type-btn.admin-btn.active {
+            border-color: #e74c3c;
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .user-type-btn i {
+            font-size: 24px;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-form {
+                padding: 30px 20px;
+            }
+            
+            .demo-accounts {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-type-options {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your Smart Tech Store account</p>
+        </div>
+        
+        <div class="login-form">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <!-- USER TYPE SELECTION -->
+            <div class="user-type-selection">
+                <label style="display: block; margin-bottom: 8px; color: #2c3e50; font-weight: bold;">
+                    Login As:
+                </label>
+                <div class="user-type-options">
+                    <button type="button" class="user-type-btn active" onclick="selectUserType('user')">
+                        <i class="fas fa-user"></i>
+                        <span>User / Customer</span>
+                    </button>
+                    <button type="button" class="user-type-btn admin-btn" onclick="selectUserType('admin')">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- USER LOGIN FORM (default) -->
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password" onclick="forgotPassword()">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In as User
+                </button>
+            </form>
+            
+            <!-- ADMIN LOGIN BUTTON (hidden by default) -->
+            <button class="btn btn-admin" id="adminLoginBtn" style="display: none;" onclick="goToAdminLogin()">
+                <i class="fas fa-sign-in-alt"></i> Login as Admin
+            </button>
+            
+            <div class="demo-credentials">
+                <h4>Demo Accounts</h4>
+                <div class="demo-accounts">
+                    <div class="demo-account">
+                        <strong>Admin:</strong><br>
+                        Email: admin@store.com<br>
+                        Password: admin123
+                    </div>
+                    <div class="demo-account">
+                        <strong>Customer:</strong><br>
+                        Email: customer@store.com<br>
+                        Password: customer123
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="register.html">Sign up here</a></p>
+                <p style="margin-top: 15px;">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Store</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // Load config.js - FIX PATH
+    const configScript = document.createElement('script');
+    configScript.src = 'config.js';  // Badilisha hii
+    document.head.appendChild(configScript);
+    
+    let selectedUserType = 'user'; // Default is user
+    
+    configScript.onload = function() {
+        // Initialize data
+        if (typeof initializeDemoData !== 'undefined') {
+            initializeDemoData();
+        }
+        
+        // Check if user is already logged in
+        if (UserManager && UserManager.isLoggedIn && UserManager.isLoggedIn()) {
+            showSuccessMessage('You are already logged in! Redirecting...');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    };
+    
+    // SELECT USER TYPE FUNCTION
+    function selectUserType(type) {
+        selectedUserType = type;
+        
+        // Update button styles
+        document.querySelectorAll('.user-type-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        if (type === 'user') {
+            document.querySelector('.user-type-btn:first-child').classList.add('active');
+            document.getElementById('loginBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In as User';
+            document.getElementById('loginBtn').className = 'btn btn-primary';
+        } else {
+            document.querySelector('.user-type-btn.admin-btn').classList.add('active');
+            document.getElementById('loginBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In as Admin';
+            document.getElementById('loginBtn').className = 'btn btn-admin';
+        }
+    }
+    
+    // CREATE ADMIN BUTTON STYLE IF NOT EXISTS
+    const style = document.createElement('style');
+    style.textContent = `
+        .btn-admin {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        .btn-admin:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(231, 76, 60, 0.4);
+        }
+    `;
+    document.head.appendChild(style);
+    
+    async function login(event) {
+        event.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        if (!email || !password) {
+            showErrorMessage('Please fill in all fields');
+            return;
+        }
+        
+        // ADMIN LOGIN
+        if (selectedUserType === 'admin') {
+            // Check if AdminManager exists
+            if (typeof AdminManager === 'undefined') {
+                showErrorMessage('Admin system not loaded. Please refresh page.');
+                return;
+            }
+            
+            const result = AdminManager.login(email, password);
+            
+            if (result && result.success) {
+                showSuccessMessage('Admin login successful! Redirecting to dashboard...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                showErrorMessage(result ? result.message : 'Invalid admin credentials');
+            }
+            return;
+        }
+        
+        // USER LOGIN
+        if (typeof UserManager === 'undefined') {
+            showErrorMessage('System not loaded. Please refresh page.');
+            return;
+        }
+        
+        const result = await UserManager.login(email, password);
+        
+        if (result.success) {
+            showSuccessMessage('Login successful! Redirecting...');
+            
+            // Save remember me preference
+            const rememberMe = document.getElementById('rememberMe').checked;
+            if (rememberMe) {
+                localStorage.setItem('remember_email', email);
+            } else {
+                localStorage.removeItem('remember_email');
+            }
+            
+            // Redirect after delay
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        } else {
+            showErrorMessage(result.message || 'Invalid email or password');
+        }
+    }
+    
+    // FORGOT PASSWORD FUNCTION
+    function forgotPassword() {
+        const email = prompt('Please enter your email address to reset password:');
+        if (email) {
+            showSuccessMessage('Password reset instructions have been sent to ' + email);
+        }
+    }
+    
+    // SHOW ERROR MESSAGE
+    function showErrorMessage(message) {
+        const errorDiv = document.getElementById('errorMessage');
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        
+        const successDiv = document.getElementById('successMessage');
+        successDiv.style.display = 'none';
+        
+        setTimeout(() => {
+            errorDiv.style.display = 'none';
+        }, 5000);
+    }
+    
+    // SHOW SUCCESS MESSAGE
+    function showSuccessMessage(message) {
+        const successDiv = document.getElementById('successMessage');
+        successDiv.textContent = message;
+        successDiv.style.display = 'block';
+        
+        const errorDiv = document.getElementById('errorMessage');
+        errorDiv.style.display = 'none';
+        
+        setTimeout(() => {
+            successDiv.style.display = 'none';
+        }, 5000);
+    }
+</script>
+</body>
+</html>
