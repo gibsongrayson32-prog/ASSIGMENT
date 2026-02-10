@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart - Smart Tech Store</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        nav {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover { background: rgba(255,255,255,0.2); }
+        
+        .user-menu a {
+            color: #3498db;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        
+        .cart-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .cart-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .item-image i {
+            font-size: 40px;
+            color: white;
+        }
+        
+        .item-details h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .item-price {
+            color: #2ecc71;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .qty-btn:hover {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        .quantity {
+            font-weight: bold;
+            min-width: 40px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .item-total {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+        
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remove-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-row.total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2ecc71;
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1f639b);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #555;
+            border: 2px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-cart i {
+            font-size: 100px;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+        
+        .empty-cart h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 1024px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .cart-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .item-image {
+                margin: 0 auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="products.html"><i class="fas fa-store"></i> Products</a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+        </div>
+        <div class="user-menu" id="user-menu">
+            <!-- Filled by JavaScript -->
+        </div>
+    </nav>
+
+    <div class="cart-header">
+        <h1>Your Shopping Cart</h1>
+        <p>Review and manage your items</p>
+    </div>
+
+    <div class="cart-container">
+        <div class="cart-items">
+            <div id="cart-items-container">
+                <!-- Cart items loaded by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="cart-summary">
+            <h2 style="color: #2c3e50; margin-bottom: 25px;">Order Summary</h2>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span id="summary-shipping">$10.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (8%)</span>
+                <span id="summary-tax">$0.00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="summary-total">$0.00</span>
+            </div>
+            
+            <button class="btn btn-primary" onclick="proceedToCheckout()">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+            
+            <a href="products.html">
+                <button class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Smart Tech Store. All rights reserved.</p>
+        <p style="color: #bdc3c7; margin-top: 10px;">
+            <i class="fas fa-phone"></i> +255 123 456 789 | 
+            <i class="fas fa-envelope"></i> info@smarttechstore.com
+        </p>
+    </footer>
+
+    <script>
+        // Load config.js first
+        const configScript = document.createElement('script');
+        configScript.src = 'config.js';
+        document.head.appendChild(configScript);
+        
+        configScript.onload = function() {
+            initializeDemoData();
+            loadCart();
+            updateUserMenu();
+            updateCartCount();
+        };
+        
+        function loadCart() {
+            const user = UserManager.getCurrentUser();
+            
+            if (!user) {
+                showLoginPrompt();
+                return;
+            }
+            
+            const cart = CartManager.getCart(user.id);
+            updateCartUI(cart);
+        }
+        
+        function updateCartUI(cart) {
+            const container = document.getElementById('cart-items-container');
+            
+            if (cart.items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added any items to your cart yet.</p>
+                        <a href="products.html">
+                            <button class="btn btn-primary" style="width: auto; padding: 15px 30px;">
+                                <i class="fas fa-store"></i> Browse Products
+                            </button>
+                        </a>
+                    </div>
+                `;
+                updateSummary(0);
+                return;
+            }
+            
+            let html = '';
+            let subtotal = 0;
+            
+            cart.items.forEach(item => {
+                const itemSubtotal = item.price * item.quantity;
+                subtotal += itemSubtotal;
+                
+                html += `
+                    <div class="cart-item" data-cart-id="${item.id}">
+                        <div class="item-image">
+                            <i class="fas fa-${item.product_category === 'phone' ? 'mobile-alt' : 'clock'}"></i>
+                        </div>
+                        <div class="item-details">
+                            <h3>${item.product_name}</h3>
+                            <div class="item-price">$${item.price.toFixed(2)} each</div>
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="qty-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                <span style="margin-left: 20px; font-weight: bold;">Total: $${itemSubtotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            updateSummary(subtotal);
+            updateCartCount();
+        }
+        
+        function updateSummary(subtotal) {
+            const shipping = 10.00;
+            const tax = subtotal * 0.08;
+            const total = subtotal + shipping + tax;
+            
+            document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function updateQuantity(cartItemId, newQuantity) {
+            const user = UserManager.getCurrentUser();
+            if (!user) return;
+            
+            if (newQuantity < 1) {
+                removeFromCart(cartItemId);
+                return;
+            }
+            
+            CartManager.updateQuantity(user.id, cartItemId, newQuantity);
+            loadCart();
+        }
+        
+        function removeFromCart(cartItemId) {
+            if (!confirm('Remove this item from your cart?')) return;
+            
+            const user = UserManager.getCurrentUser();
+            if (!user) return;
+            
+            CartManager.removeFromCart(user.id, cartItemId);
+            loadCart();
+        }
+        
+        function proceedToCheckout() {
+            const user = UserManager.getCurrentUser();
+            
+            if (!user) {
+                showLoginPrompt();
+                return;
+            }
+            
+            const cart = CartManager.getCart(user.id);
+            
+            if (cart.items.length === 0) {
+                alert('Your cart is empty! Add some items before checking out.');
+                return;
+            }
+            
+            window.location.href = 'checkout.html';
+        }
+        
+        function showLoginPrompt() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-user-lock"></i>
+                    <h3>Please Login to View Cart</h3>
+                    <p>You need to be logged in to view and manage your shopping cart.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                        <a href="login.html">
+                            <button class="btn btn-primary" style="width: auto; padding: 15px 30px;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </a>
+                        <a href="register.html">
+                            <button class="btn btn-secondary" style="width: auto; padding: 15px 30px;">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            `;
+            updateSummary(0);
+        }
+        
+        function updateUserMenu() {
+            const userMenu = document.getElementById('user-menu');
+            const user = UserManager.getCurrentUser();
+            
+            if (user) {
+                userMenu.innerHTML = `
+                    Welcome, ${user.name.split(' ')[0]}!
+                    <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                    <a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                `;
+            } else {
+                userMenu.innerHTML = `
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                `;
+            }
+        }
+        
+        function updateCartCount() {
+            const user = UserManager.getCurrentUser();
+            if (!user) {
+                document.getElementById('cart-count').textContent = '0';
+                return;
+            }
+            
+            const cart = CartManager.getCart(user.id);
+            document.getElementById('cart-count').textContent = cart.item_count;
+        }
+        
+        function logout() {
+            UserManager.logout();
+            updateUserMenu();
+            updateCartCount();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
