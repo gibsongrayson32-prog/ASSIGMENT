@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Smart Tech Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .admin-login-container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .admin-login-header {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .admin-login-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .admin-login-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+        
+        .login-form {
+            padding: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #555;
+            border: 2px solid #ddd;
+            margin-top: 15px;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9fa;
+            transform: translateY(-3px);
+            border-color: #e74c3c;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: #c0392b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e74c3c;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .success-message {
+            background: #d4ffd4;
+            color: #27ae60;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2ecc71;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .security-badge {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: center;
+            border: 2px dashed #ddd;
+        }
+        
+        .security-badge i {
+            color: #e74c3c;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .security-badge p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .demo-credentials {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border: 2px dashed #ddd;
+        }
+        
+        .demo-credentials h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .demo-account {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .demo-account strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 480px) {
+            .admin-login-container {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .login-form {
+                padding: 30px 20px;
+            }
+            
+            .admin-login-header {
+                padding: 30px 20px;
+            }
+            
+            .admin-login-header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            body {
+                padding: 10px;
+            }
+            
+            .admin-login-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="admin-login-header">
+            <h1><i class="fas fa-lock"></i> Admin Panel</h1>
+            <p>Smart Tech Store Administration</p>
+        </div>
+        
+        <div class="login-form">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+            
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Admin Email</label>
+                    <input type="email" id="email" placeholder="admin@smarttech.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter admin password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login as Admin
+                </button>
+                
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Store
+                </a>
+            </form>
+            
+            <!-- Demo Credentials -->
+            <div class="demo-credentials">
+                <h4><i class="fas fa-info-circle"></i> Demo Admin Credentials</h4>
+                <div class="demo-account">
+                    <strong>Administrator Account:</strong>
+                    Email: admin@store.com<br>
+                    Password: admin123
+                </div>
+            </div>
+            
+            <!-- Security Badge -->
+            <div class="security-badge">
+                <i class="fas fa-shield-alt"></i>
+                <p><strong>Restricted Access</strong><br>Admin Only Area</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Admin Management System
+        const AdminManager = {
+            // Initialize
+            init: function() {
+                // Check if already logged in as admin
+                const data = this.getStoreData();
+                if (data.currentAdmin) {
+                    this.showSuccessMessage('Already logged in as admin. Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = 'admin-dashboard.html';
+                    }, 1500);
+                }
+            },
+            
+            // Get store data
+            getStoreData: function() {
+                const data = localStorage.getItem('smart_tech_store_data');
+                if (!data) {
+                    // Initialize with demo data if not exists
+                    this.initializeDemoData();
+                    return this.getStoreData();
+                }
+                return JSON.parse(data);
+            },
+            
+            // Save store data
+            saveStoreData: function(data) {
+                localStorage.setItem('smart_tech_store_data', JSON.stringify(data));
+            },
+            
+            // Initialize demo data
+            initializeDemoData: function() {
+                const demoData = {
+                    users: [
+                        {
+                            id: 1,
+                            name: 'John Doe',
+                            email: 'customer@store.com',
+                            password: 'customer123',
+                            phone: '+255 123 456 789',
+                            registration_date: '2024-01-15'
+                        }
+                    ],
+                    products: [
+                        {
+                            id: 1,
+                            name: 'iPhone 15 Pro',
+                            brand: 'Apple',
+                            category: 'phone',
+                            price: 999.99,
+                            gender: 'unisex',
+                            description: 'Latest iPhone with A17 Pro chip',
+                            stock: 50,
+                            featured: true
+                        },
+                        {
+                            id: 2,
+                            name: 'Samsung Galaxy S24',
+                            brand: 'Samsung',
+                            category: 'phone',
+                            price: 899.99,
+                            gender: 'male',
+                            description: 'Flagship Android phone with AI features',
+                            stock: 30,
+                            featured: true
+                        },
+                        {
+                            id: 3,
+                            name: 'Apple Watch Series 9',
+                            brand: 'Apple',
+                            category: 'watch',
+                            price: 399.99,
+                            gender: 'unisex',
+                            description: 'Advanced smartwatch with health features',
+                            stock: 40,
+                            featured: true
+                        }
+                    ],
+                    carts: {},
+                    orders: [],
+                    currentUser: null,
+                    adminUsers: [
+                        {
+                            id: 1,
+                            name: 'System Admin',
+                            email: 'admin@store.com',
+                            password: 'admin123',
+                            role: 'super_admin'
+                        }
+                    ],
+                    currentAdmin: null
+                };
+                
+                // Initialize cart for demo user
+                demoData.carts[1] = {
+                    items: [],
+                    item_count: 0,
+                    total_amount: 0
+                };
+                
+                this.saveStoreData(demoData);
+            },
+            
+            // Admin login
+            loginAdmin: function(email, password) {
+                const data = this.getStoreData();
+                const admin = data.adminUsers.find(a => a.email === email && a.password === password);
+                
+                if (admin) {
+                    data.currentAdmin = admin;
+                    this.saveStoreData(data);
+                    return { success: true, admin: admin };
+                }
+                
+                return { success: false, message: 'Invalid admin credentials' };
+            },
+            
+            // Show error message
+            showErrorMessage: function(message) {
+                const errorDiv = document.getElementById('errorMessage');
+                const successDiv = document.getElementById('successMessage');
+                
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            },
+            
+            // Show success message
+            showSuccessMessage: function(message) {
+                const successDiv = document.getElementById('successMessage');
+                const errorDiv = document.getElementById('errorMessage');
+                
+                successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                successDiv.style.display = 'block';
+                errorDiv.style.display = 'none';
+                
+                // Auto-hide after 5 seconds (unless redirecting)
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 5000);
+            }
+        };
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            AdminManager.init();
+        });
+        
+        // Handle admin login form submission
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Validate inputs
+            if (!email || !password) {
+                AdminManager.showErrorMessage('Please fill in all fields');
+                return;
+            }
+            
+            // Attempt admin login
+            const result = AdminManager.loginAdmin(email, password);
+            
+            if (result.success) {
+                AdminManager.showSuccessMessage('Admin login successful! Redirecting to dashboard...');
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1500);
+            } else {
+                AdminManager.showErrorMessage(result.message || 'Invalid credentials');
+            }
+        }
+        
+        // Enter key support
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && document.activeElement.tagName !== 'TEXTAREA') {
+                const form = document.getElementById('adminLoginForm');
+                if (form) {
+                    handleAdminLogin(new Event('submit'));
+                }
+            }
+        });
+    </script>
+</body>
+</html>

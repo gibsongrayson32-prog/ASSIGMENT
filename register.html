@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - Smart Tech Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: Arial, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -21,22 +24,30 @@
             border-radius: 20px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.2);
             overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         
         .register-header {
-            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            background: linear-gradient(90deg, #2c3e50, #34495e);
             color: white;
-            padding: 30px;
+            padding: 40px 30px;
             text-align: center;
         }
         
         .register-header h1 {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             margin-bottom: 10px;
+            font-weight: 800;
         }
         
         .register-header p {
-            color: rgba(255,255,255,0.8);
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
         }
         
         .register-form {
@@ -49,24 +60,27 @@
         
         .form-group label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: #2c3e50;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 1rem;
         }
         
         .form-group input {
             width: 100%;
-            padding: 15px;
-            border: 2px solid #ddd;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
             border-radius: 10px;
             font-size: 1rem;
             transition: all 0.3s;
+            background: #f8f9fa;
         }
         
         .form-group input:focus {
             outline: none;
-            border-color: #3498db;
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            border-color: #2ecc71;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
         }
         
         .form-row {
@@ -76,11 +90,12 @@
         }
         
         .password-strength {
-            height: 5px;
+            height: 6px;
             background: #eee;
             border-radius: 3px;
-            margin-top: 8px;
+            margin-top: 10px;
             overflow: hidden;
+            position: relative;
         }
         
         .strength-bar {
@@ -88,6 +103,16 @@
             width: 0%;
             border-radius: 3px;
             transition: all 0.3s;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .strength-text {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: #666;
+            text-align: right;
         }
         
         .strength-weak { background: #e74c3c; width: 25%; }
@@ -96,20 +121,27 @@
         .strength-strong { background: #2ecc71; width: 100%; }
         
         .password-requirements {
-            font-size: 0.85rem;
-            color: #666;
-            margin-top: 8px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .requirements-title {
+            font-size: 0.9rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
         }
         
         .requirement {
             display: flex;
             align-items: center;
-            gap: 5px;
-            margin-bottom: 3px;
-        }
-        
-        .requirement i {
-            font-size: 0.8rem;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #666;
         }
         
         .requirement.valid {
@@ -120,6 +152,20 @@
             color: #e74c3c;
         }
         
+        .password-match {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .match-error {
+            color: #e74c3c;
+        }
+        
+        .match-success {
+            color: #2ecc71;
+        }
+        
         .btn {
             width: 100%;
             padding: 18px;
@@ -127,12 +173,12 @@
             border-radius: 10px;
             cursor: pointer;
             font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 600;
             transition: all 0.3s;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 12px;
         }
         
         .btn-primary {
@@ -143,7 +189,7 @@
         .btn-primary:hover {
             background: linear-gradient(135deg, #27ae60, #219653);
             transform: translateY(-3px);
-            box-shadow: 0 7px 20px rgba(46, 204, 113, 0.4);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.3);
         }
         
         .btn-secondary {
@@ -156,63 +202,78 @@
         .btn-secondary:hover {
             background: #f8f9fa;
             transform: translateY(-3px);
+            border-color: #2ecc71;
         }
         
         .register-footer {
             text-align: center;
             margin-top: 30px;
-            padding-top: 20px;
+            padding-top: 25px;
             border-top: 1px solid #eee;
             color: #666;
         }
         
         .register-footer a {
-            color: #3498db;
-            font-weight: bold;
+            color: #2ecc71;
+            font-weight: 600;
             text-decoration: none;
+            transition: all 0.3s;
         }
         
         .register-footer a:hover {
+            color: #27ae60;
             text-decoration: underline;
         }
         
         .error-message {
-            background: #f8d7da;
-            color: #721c24;
+            background: #fee;
+            color: #c0392b;
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 20px;
+            border-left: 4px solid #e74c3c;
             display: none;
+            animation: fadeIn 0.3s ease;
         }
         
         .success-message {
-            background: #d4edda;
-            color: #155724;
+            background: #d4ffd4;
+            color: #27ae60;
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 20px;
+            border-left: 4px solid #2ecc71;
             display: none;
+            animation: fadeIn 0.3s ease;
         }
         
         .terms-checkbox {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 12px;
             margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
         }
         
-        .terms-checkbox input {
-            margin-top: 3px;
+        .terms-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
         }
         
         .terms-checkbox label {
-            font-size: 0.9rem;
-            color: #666;
-            line-height: 1.4;
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.5;
+            cursor: pointer;
         }
         
         .terms-checkbox a {
-            color: #3498db;
+            color: #2ecc71;
+            font-weight: 600;
             text-decoration: none;
         }
         
@@ -220,13 +281,48 @@
             text-decoration: underline;
         }
         
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
         @media (max-width: 768px) {
             .register-container {
                 max-width: 100%;
+                border-radius: 15px;
             }
             
             .register-form {
                 padding: 30px 20px;
+            }
+            
+            .register-header {
+                padding: 30px 20px;
+            }
+            
+            .register-header h1 {
+                font-size: 2rem;
             }
             
             .form-row {
@@ -234,34 +330,38 @@
                 gap: 0;
             }
         }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .register-header h1 {
+                font-size: 1.8rem;
+            }
+        }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav>
-        <div class="nav-links">
-            <a href="index.html"><i class="fas fa-home"></i> Home</a>
-            <a href="products.html"><i class="fas fa-store"></i> Products</a>
-            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
-        </div>
-        <div class="user-menu" id="user-menu">
-             <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
-            <!-- Filled by JavaScript -->
-        </div>
-    </nav>
-
     <div class="register-container">
         <div class="register-header">
-            <h1>Create Account</h1>
-            <p>Join Smart Tech Store today</p>
+            <h1><i class="fas fa-user-plus"></i> Join Us</h1>
+            <p>Create your Smart Tech Store account</p>
         </div>
         
         <div class="register-form">
             <div class="error-message" id="errorMessage"></div>
             <div class="success-message" id="successMessage"></div>
             
-            <form id="registerForm" onsubmit="register(event)">
+            <div class="alert alert-info" id="alreadyLoggedInAlert" style="display: none;">
+                <i class="fas fa-info-circle"></i>
+                <span id="alreadyLoggedInMessage"></span>
+                <button onclick="RegisterApp.goToDashboard()" style="margin-left: auto; background: #0c5460; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">
+                    Go to Dashboard
+                </button>
+            </div>
+            
+            <form id="registerForm" onsubmit="RegisterApp.handleRegister(event)">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="firstName">First Name *</label>
@@ -281,22 +381,29 @@
                 <div class="form-group">
                     <label for="password">Password *</label>
                     <input type="password" id="password" placeholder="Create a strong password" required 
-                           onkeyup="checkPasswordStrength()">
+                           onkeyup="RegisterApp.checkPasswordStrength()">
                     <div class="password-strength">
                         <div class="strength-bar" id="strengthBar"></div>
                     </div>
-                    <div class="password-requirements" id="passwordRequirements">
+                    <div class="strength-text" id="strengthText">Password strength: None</div>
+                    
+                    <div class="password-requirements">
+                        <div class="requirements-title">Password must contain:</div>
                         <div class="requirement" id="reqLength">
-                            <i class="fas fa-circle"></i> At least 8 characters
+                            <i class="fas fa-circle" id="lengthIcon"></i>
+                            At least 8 characters
                         </div>
                         <div class="requirement" id="reqUppercase">
-                            <i class="fas fa-circle"></i> One uppercase letter
+                            <i class="fas fa-circle" id="uppercaseIcon"></i>
+                            One uppercase letter
                         </div>
                         <div class="requirement" id="reqLowercase">
-                            <i class="fas fa-circle"></i> One lowercase letter
+                            <i class="fas fa-circle" id="lowercaseIcon"></i>
+                            One lowercase letter
                         </div>
                         <div class="requirement" id="reqNumber">
-                            <i class="fas fa-circle"></i> One number
+                            <i class="fas fa-circle" id="numberIcon"></i>
+                            One number
                         </div>
                     </div>
                 </div>
@@ -304,9 +411,9 @@
                 <div class="form-group">
                     <label for="confirmPassword">Confirm Password *</label>
                     <input type="password" id="confirmPassword" placeholder="Confirm your password" required 
-                           onkeyup="checkPasswordMatch()">
-                    <div style="font-size: 0.85rem; color: #e74c3c; margin-top: 5px; display: none;" id="passwordMatchError">
-                        <i class="fas fa-exclamation-circle"></i> Passwords don't match
+                           onkeyup="RegisterApp.checkPasswordMatch()">
+                    <div class="password-match" id="passwordMatch">
+                        <i class="fas fa-check-circle"></i> Passwords match
                     </div>
                 </div>
                 
@@ -318,11 +425,12 @@
                 <div class="terms-checkbox">
                     <input type="checkbox" id="terms" required>
                     <label for="terms">
-                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a> *
+                        I agree to the <a href="#" onclick="RegisterApp.showTerms()">Terms of Service</a> and 
+                        <a href="#" onclick="RegisterApp.showPrivacy()">Privacy Policy</a> *
                     </label>
                 </div>
                 
-                <button type="submit" class="btn btn-primary" id="registerBtn">
+                <button type="submit" class="btn btn-primary" id="registerButton">
                     <i class="fas fa-user-plus"></i> Create Account
                 </button>
             </form>
@@ -337,170 +445,342 @@
     </div>
 
     <script>
-        // Load config.js first
-        const configScript = document.createElement('script');
-        configScript.src = 'config.js';
-        document.head.appendChild(configScript);
+        // ============================================
+        // SMART TECH STORE - REGISTER PAGE
+        // ============================================
         
-        configScript.onload = function() {
-            initializeDemoData();
+        const RegisterApp = {
+            init() {
+                this.initializeStorage();
+                this.checkAlreadyLoggedIn();
+            },
             
-            // Check if user is already logged in
-            if (UserManager.isLoggedIn()) {
-                showSuccessMessage('You are already logged in! Redirecting...');
+            initializeStorage() {
+                const storeData = localStorage.getItem('smart_tech_store_data');
+                
+                if (!storeData) {
+                    const demoData = {
+                        users: [
+                            {
+                                id: 1,
+                                name: 'John Doe',
+                                email: 'customer@store.com',
+                                password: 'customer123',
+                                phone: '+255 123 456 789',
+                                registration_date: '2024-01-15'
+                            }
+                        ],
+                        adminUsers: [
+                            {
+                                id: 1,
+                                name: 'System Admin',
+                                email: 'admin@store.com',
+                                password: 'admin123',
+                                role: 'super_admin'
+                            }
+                        ],
+                        products: [],
+                        carts: {},
+                        orders: [],
+                        currentUser: null,
+                        currentAdmin: null
+                    };
+                    
+                    demoData.carts[1] = {
+                        items: [],
+                        item_count: 0,
+                        total_amount: 0
+                    };
+                    
+                    localStorage.setItem('smart_tech_store_data', JSON.stringify(demoData));
+                }
+            },
+            
+            getStoreData() {
+                const data = localStorage.getItem('smart_tech_store_data');
+                return data ? JSON.parse(data) : { users: [], currentUser: null };
+            },
+            
+            saveStoreData(data) {
+                localStorage.setItem('smart_tech_store_data', JSON.stringify(data));
+            },
+            
+            checkAlreadyLoggedIn() {
+                const data = this.getStoreData();
+                const alertBox = document.getElementById('alreadyLoggedInAlert');
+                const messageEl = document.getElementById('alreadyLoggedInMessage');
+                
+                if (data.currentUser) {
+                    messageEl.innerHTML = `You are already logged in as <strong>${data.currentUser.name}</strong>.`;
+                    alertBox.style.display = 'flex';
+                } else if (data.currentAdmin) {
+                    messageEl.innerHTML = `You are already logged in as <strong>${data.currentAdmin.name}</strong> (Administrator).`;
+                    alertBox.style.display = 'flex';
+                } else {
+                    alertBox.style.display = 'none';
+                }
+            },
+            
+            goToDashboard() {
+                const data = this.getStoreData();
+                if (data.currentAdmin) {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            },
+            
+            checkPasswordStrength() {
+                const password = document.getElementById('password').value;
+                const strengthBar = document.getElementById('strengthBar');
+                const strengthText = document.getElementById('strengthText');
+                
+                strengthBar.className = 'strength-bar';
+                strengthText.textContent = 'Password strength: None';
+                
+                if (!password) return;
+                
+                const hasLength = password.length >= 8;
+                const hasUppercase = /[A-Z]/.test(password);
+                const hasLowercase = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                
+                this.updateRequirement('reqLength', hasLength, 'lengthIcon');
+                this.updateRequirement('reqUppercase', hasUppercase, 'uppercaseIcon');
+                this.updateRequirement('reqLowercase', hasLowercase, 'lowercaseIcon');
+                this.updateRequirement('reqNumber', hasNumber, 'numberIcon');
+                
+                let strength = 0;
+                if (hasLength) strength += 25;
+                if (hasUppercase) strength += 25;
+                if (hasLowercase) strength += 25;
+                if (hasNumber) strength += 25;
+                
+                let strengthLevel = '';
+                if (strength >= 75) {
+                    strengthBar.className = 'strength-bar strength-strong';
+                    strengthLevel = 'Strong';
+                } else if (strength >= 50) {
+                    strengthBar.className = 'strength-bar strength-good';
+                    strengthLevel = 'Good';
+                } else if (strength >= 25) {
+                    strengthBar.className = 'strength-bar strength-fair';
+                    strengthLevel = 'Fair';
+                } else if (password.length > 0) {
+                    strengthBar.className = 'strength-bar strength-weak';
+                    strengthLevel = 'Weak';
+                }
+                
+                strengthText.textContent = `Password strength: ${strengthLevel}`;
+            },
+            
+            updateRequirement(elementId, isValid, iconId) {
+                const element = document.getElementById(elementId);
+                const icon = document.getElementById(iconId);
+                
+                if (isValid) {
+                    element.className = 'requirement valid';
+                    icon.className = 'fas fa-check-circle';
+                    icon.style.color = '#2ecc71';
+                } else {
+                    element.className = 'requirement invalid';
+                    icon.className = 'fas fa-times-circle';
+                    icon.style.color = '#e74c3c';
+                }
+            },
+            
+            checkPasswordMatch() {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const matchDiv = document.getElementById('passwordMatch');
+                
+                if (!confirmPassword) {
+                    matchDiv.style.display = 'none';
+                    return false;
+                }
+                
+                if (password === confirmPassword) {
+                    matchDiv.innerHTML = '<i class="fas fa-check-circle"></i> Passwords match';
+                    matchDiv.className = 'password-match match-success';
+                    matchDiv.style.display = 'block';
+                    return true;
+                } else {
+                    matchDiv.innerHTML = '<i class="fas fa-times-circle"></i> Passwords do not match';
+                    matchDiv.className = 'password-match match-error';
+                    matchDiv.style.display = 'block';
+                    return false;
+                }
+            },
+            
+            handleRegister(event) {
+                event.preventDefault();
+                
+                const firstName = document.getElementById('firstName').value.trim();
+                const lastName = document.getElementById('lastName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const phone = document.getElementById('phone').value.trim();
+                
+                if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                    this.showErrorMessage('Please fill in all required fields');
+                    return;
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    this.showErrorMessage('Please enter a valid email address');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    this.showErrorMessage('Password must be at least 8 characters long');
+                    return;
+                }
+                
+                if (!this.checkPasswordMatch()) {
+                    this.showErrorMessage('Passwords do not match');
+                    return;
+                }
+                
+                if (!document.getElementById('terms').checked) {
+                    this.showErrorMessage('You must accept the terms and conditions');
+                    return;
+                }
+                
+                const data = this.getStoreData();
+                
+                if (data.users.some(user => user.email === email)) {
+                    this.showErrorMessage('Email address is already registered');
+                    return;
+                }
+                
+                const fullName = `${firstName} ${lastName}`;
+                const newUser = {
+                    id: data.users.length + 1,
+                    name: fullName,
+                    email: email,
+                    password: password,
+                    phone: phone,
+                    registration_date: new Date().toISOString().split('T')[0]
+                };
+                
+                data.users.push(newUser);
+                data.carts[newUser.id] = {
+                    items: [],
+                    item_count: 0,
+                    total_amount: 0
+                };
+                data.currentUser = newUser;
+                data.currentAdmin = null;
+                
+                this.saveStoreData(data);
+                
+                this.showSuccessMessage('Registration successful! Welcome to Smart Tech Store!');
+                
                 setTimeout(() => {
                     window.location.href = 'index.html';
                 }, 2000);
+            },
+            
+            showTerms() {
+                alert(`
+📋 SMART TECH STORE - TERMS OF SERVICE
+
+1. Acceptance of Terms
+By accessing and using Smart Tech Store, you accept these Terms of Service.
+
+2. User Accounts
+You are responsible for maintaining the confidentiality of your account.
+
+3. Product Information
+We strive for accuracy but cannot guarantee error-free product descriptions.
+
+4. Pricing
+All prices are in USD and subject to change without notice.
+
+5. Demo Purpose
+This is a demonstration application. No real transactions occur.
+
+6. Limitation of Liability
+Smart Tech Store shall not be liable for any indirect or consequential damages.
+
+7. Changes to Terms
+We reserve the right to modify these terms at any time.
+
+For questions: contact@smarttechstore.com
+                `);
+            },
+            
+            showPrivacy() {
+                alert(`
+🔒 SMART TECH STORE - PRIVACY POLICY
+
+1. Information Collection
+We collect information you provide during registration and checkout.
+
+2. Data Storage
+Your data is stored locally in your browser. No data is sent to external servers.
+
+3. Usage Data
+We may collect information about how you interact with our store.
+
+4. Cookies
+This demo application uses localStorage to store your session data.
+
+5. Data Security
+We implement reasonable security measures to protect your information.
+
+6. Your Rights
+You can access, update, or delete your personal information at any time.
+
+7. Demo Application Notice
+This is a demonstration system. Your data persists only in your browser.
+
+8. Contact
+For privacy concerns: privacy@smarttechstore.com
+                `);
+            },
+            
+            showErrorMessage(message) {
+                const errorDiv = document.getElementById('errorMessage');
+                const successDiv = document.getElementById('successMessage');
+                
+                errorDiv.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+                
+                errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            },
+            
+            showSuccessMessage(message) {
+                const successDiv = document.getElementById('successMessage');
+                const errorDiv = document.getElementById('errorMessage');
+                
+                successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                successDiv.style.display = 'block';
+                errorDiv.style.display = 'none';
+                
+                successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         };
         
-        function checkPasswordStrength() {
-            const password = document.getElementById('password').value;
-            const strengthBar = document.getElementById('strengthBar');
-            const requirements = document.getElementById('passwordRequirements');
-            
-            // Reset
-            strengthBar.className = 'strength-bar';
-            
-            // Check requirements
-            const hasLength = password.length >= 8;
-            const hasUppercase = /[A-Z]/.test(password);
-            const hasLowercase = /[a-z]/.test(password);
-            const hasNumber = /[0-9]/.test(password);
-            
-            // Update requirement indicators
-            updateRequirement('reqLength', hasLength);
-            updateRequirement('reqUppercase', hasUppercase);
-            updateRequirement('reqLowercase', hasLowercase);
-            updateRequirement('reqNumber', hasNumber);
-            
-            // Calculate strength
-            let strength = 0;
-            if (hasLength) strength += 25;
-            if (hasUppercase) strength += 25;
-            if (hasLowercase) strength += 25;
-            if (hasNumber) strength += 25;
-            
-            // Update strength bar
-            if (strength >= 75) {
-                strengthBar.className = 'strength-bar strength-strong';
-            } else if (strength >= 50) {
-                strengthBar.className = 'strength-bar strength-good';
-            } else if (strength >= 25) {
-                strengthBar.className = 'strength-bar strength-fair';
-            } else if (password.length > 0) {
-                strengthBar.className = 'strength-bar strength-weak';
-            }
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            RegisterApp.init();
+        });
         
-        function updateRequirement(elementId, isValid) {
-            const element = document.getElementById(elementId);
-            element.className = `requirement ${isValid ? 'valid' : 'invalid'}`;
-            element.innerHTML = `<i class="fas fa-${isValid ? 'check' : 'times'}-circle"></i> ${element.textContent.split(' ').slice(1).join(' ')}`;
-        }
-        
-        function checkPasswordMatch() {
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const errorDiv = document.getElementById('passwordMatchError');
-            
-            if (confirmPassword && password !== confirmPassword) {
-                errorDiv.style.display = 'block';
-                return false;
-            } else {
-                errorDiv.style.display = 'none';
-                return true;
+        document.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter' && document.activeElement.tagName !== 'TEXTAREA') {
+                const form = document.getElementById('registerForm');
+                if (form) {
+                    RegisterApp.handleRegister(new Event('submit'));
+                }
             }
-        }
-        
-        function register(event) {
-            event.preventDefault();
-            
-            // Get form values
-            const firstName = document.getElementById('firstName').value;
-            const lastName = document.getElementById('lastName').value;
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const phone = document.getElementById('phone').value;
-            
-            // Validate inputs
-            if (!firstName || !lastName || !email || !password || !confirmPassword) {
-                showErrorMessage('Please fill in all required fields');
-                return;
-            }
-            
-            // Check password match
-            if (!checkPasswordMatch()) {
-                showErrorMessage('Passwords do not match');
-                return;
-            }
-            
-            // Check password strength
-            if (password.length < 8) {
-                showErrorMessage('Password must be at least 8 characters long');
-                return;
-            }
-            
-            // Check terms acceptance
-            if (!document.getElementById('terms').checked) {
-                showErrorMessage('You must accept the terms and conditions');
-                return;
-            }
-            
-            // Create full name
-            const fullName = `${firstName} ${lastName}`;
-            
-            // Register user
-            const result = UserManager.register(fullName, email, password);
-            
-            if (result.success) {
-                showSuccessMessage('Registration successful! Welcome to Smart Tech Store. Redirecting...');
-                
-                // Redirect after delay
-                setTimeout(() => {
-                    window.location.href = 'index.html';
-                }, 2000);
-            } else {
-                showErrorMessage(result.message || 'Registration failed. Please try again.');
-            }
-        }
-        
-        function showTerms() {
-            alert('Terms of Service\n\nThis is a demo application. By using this demo, you agree that this is for demonstration purposes only.');
-        }
-        
-        function showPrivacy() {
-            alert('Privacy Policy\n\nThis demo application stores data locally in your browser. No data is sent to any server.');
-        }
-        
-        function showErrorMessage(message) {
-            const errorDiv = document.getElementById('errorMessage');
-            errorDiv.textContent = message;
-            errorDiv.style.display = 'block';
-            
-            // Hide success message if shown
-            document.getElementById('successMessage').style.display = 'none';
-            
-            // Auto-hide after 5 seconds
-            setTimeout(() => {
-                errorDiv.style.display = 'none';
-            }, 5000);
-        }
-        
-        function showSuccessMessage(message) {
-            const successDiv = document.getElementById('successMessage');
-            successDiv.textContent = message;
-            successDiv.style.display = 'block';
-            
-            // Hide error message if shown
-            document.getElementById('errorMessage').style.display = 'none';
-            
-            // Auto-hide after 5 seconds
-            setTimeout(() => {
-                successDiv.style.display = 'none';
-            }, 5000);
-        }
+        });
     </script>
 </body>
 </html>

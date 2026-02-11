@@ -1,45 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Phone & Watch Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tech Store - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
-            font-family: Arial, sans-serif; 
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
             min-height: 100vh;
+            color: #333;
         }
         
-        nav {
-            background: linear-gradient(90deg, #2c3e50, #4a6491);
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50, #34495e);
             color: white;
-            padding: 15px 30px;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
         
-        nav a { 
-            color: white; 
-            text-decoration: none; 
-            margin: 0 15px; 
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: background 0.3s;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
         }
         
-        nav a:hover { background: rgba(255,255,255,0.2); }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-links a.active {
+            background: #3498db;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
         
         .user-menu a {
-            color: #3498db;
-            background: white;
-            padding: 8px 15px;
-            border-radius: 5px;
+            color: white;
             text-decoration: none;
-            margin-left: 10px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: #3498db;
+            transition: all 0.3s;
+            font-size: 0.9rem;
         }
         
+        .user-menu a:hover {
+            background: #2980b9;
+        }
+        
+        .cart-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 5px;
+        }
+        
+        /* Hero Section */
         .hero {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -52,12 +104,15 @@
             font-size: 3.5rem;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInDown 1s ease;
         }
         
         .hero p {
             font-size: 1.2rem;
             max-width: 600px;
             margin: 0 auto 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease;
         }
         
         .filter-buttons {
@@ -66,6 +121,7 @@
             gap: 15px;
             margin: 30px 0;
             flex-wrap: wrap;
+            animation: fadeIn 1.2s ease;
         }
         
         .filter-btn {
@@ -90,6 +146,7 @@
             color: white;
         }
         
+        /* Products Grid */
         .products {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -108,11 +165,24 @@
             text-align: center;
             position: relative;
             overflow: hidden;
+            animation: fadeIn 0.5s ease;
         }
         
         .product-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
         }
         
         .product-card i {
@@ -125,6 +195,12 @@
             font-size: 1.4rem;
             margin: 10px 0;
             color: #2c3e50;
+        }
+        
+        .product-brand {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 5px;
         }
         
         .product-card p {
@@ -180,6 +256,7 @@
         
         .btn-cart:hover {
             background: #2980b9;
+            transform: translateY(-2px);
         }
         
         .btn-details {
@@ -190,207 +267,579 @@
         
         .btn-details:hover {
             background: #e9ecef;
+            transform: translateY(-2px);
         }
         
+        .btn-disabled {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        
+        .btn-disabled:hover {
+            transform: none;
+        }
+        
+        .stock-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .stock-low { background: #e74c3c; }
+        .stock-good { background: #2ecc71; }
+        .stock-out { background: #7f8c8d; }
+        
+        /* Footer */
         footer {
             background: #2c3e50;
             color: white;
-            text-align: center;
-            padding: 30px;
-            margin-top: 50px;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
         }
         
-        .cart-count {
-            background: #e74c3c;
-            color: white;
-            border-radius: 50%;
-            padding: 2px 8px;
-            font-size: 0.8rem;
-            margin-left: 5px;
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+        
+        .footer-section p {
+            color: #bdc3c7;
+            line-height: 1.6;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .loading i {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 15px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+        }
+        
+        .empty-state h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
         }
         
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
             }
             
-            nav {
-                flex-direction: column;
-                gap: 15px;
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
             }
             
             .products {
                 grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
                 padding: 10px;
             }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
         }
     </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <nav>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-robot"></i>
+            <span>Smart Tech Store</span>
+        </a>
+        
         <div class="nav-links">
-            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
             <a href="products.html"><i class="fas fa-store"></i> Products</a>
-            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count" id="cart-count">0</span></a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-badge" id="cartCount">0</span></a>
+            <a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a>
         </div>
-        <div class="user-menu" id="user-menu">
-             <a href="login.html">Login</a>
-            <a href="register.html">Register</a>
-            <!-- Filled by JavaScript -->
+        
+        <div class="user-menu" id="userMenu">
+            <!-- Will be populated by JavaScript -->
         </div>
     </nav>
 
+    <!-- Already Logged In Alert -->
+    <div id="loggedInAlert" style="display: none;" class="alert alert-info">
+        <i class="fas fa-info-circle"></i>
+        <span id="loggedInMessage"></span>
+        <button onclick="HomeApp.goToDashboard()" style="margin-left: auto; background: #0c5460; color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">
+            Go to Dashboard
+        </button>
+        <button onclick="HomeApp.logout()" style="background: transparent; color: #0c5460; border: 1px solid #0c5460; padding: 5px 15px; border-radius: 5px; cursor: pointer;">
+            Logout
+        </button>
+    </div>
+
+    <!-- Hero Section -->
     <div class="hero">
         <h1>Smart Tech Store</h1>
         <p>Discover the latest phones and smartwatches for men, women, and everyone</p>
         <div class="filter-buttons">
-            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
-            <button class="filter-btn" onclick="filterProducts('male')">For Men</button>
-            <button class="filter-btn" onclick="filterProducts('female')">For Women</button>
-            <button class="filterButtons" onclick="filterProducts('unisex')">Unisex</button>
+            <button class="filter-btn active" onclick="HomeApp.filterProducts('all')">All Products</button>
+            <button class="filter-btn" onclick="HomeApp.filterProducts('male')">For Men</button>
+            <button class="filter-btn" onclick="HomeApp.filterProducts('female')">For Women</button>
+            <button class="filter-btn" onclick="HomeApp.filterProducts('unisex')">Unisex</button>
         </div>
     </div>
 
-    <div class="products" id="products-container">
-        <!-- Products loaded by JavaScript -->
+    <!-- Products Grid -->
+    <div class="products" id="productsContainer">
+        <div class="loading">
+            <i class="fas fa-circle-notch"></i>
+            <p>Loading products...</p>
+        </div>
     </div>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Smart Tech Store. All rights reserved.</p>
-        <p style="color: #bdc3c7; margin-top: 10px;">
-            <i class="fas fa-phone"></i> +255 123 456 789 | 
-            <i class="fas fa-envelope"></i> info@smarttechstore.com
-        </p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Smart Tech Store</h3>
+                <p>Your one-stop shop for the latest technology products. Quality smartphones, smartwatches, and accessories.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                    <li><a href="orders.html">My Orders</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Dar es Salaam</p>
+                <p><i class="fas fa-phone"></i> +255 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> info@smarttechstore.com</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 Smart Tech Store. All rights reserved. | Demo Application</p>
+        </div>
     </footer>
 
     <script>
-    // Load config.js from frontend folder - FIX PATH
-    const configScript = document.createElement('script');
-    configScript.src = 'config.js';  // Badilisha hii kwa sababu config.js iko folder ileile
-    document.head.appendChild(configScript);
-    
-    configScript.onload = async function() {
-        if (typeof initializeDemoData !== 'undefined') {
-            initializeDemoData();
-        }
-        await loadProducts('all');
-        if (typeof updateUserMenu !== 'undefined') {
-            updateUserMenu();
-        }
-        if (typeof updateCartCount !== 'undefined') {
-            await updateCartCount();
-        }
-    };
-    
-    async function loadProducts(gender = 'all') {
-        try {
-            const products = await ProductManager.getAllProducts();
-            displayProducts(products);
-            updateFilterButtons(gender);
-        } catch (error) {
-            console.error('Error loading products:', error);
-        }
-    }
-    
-    // ADD THIS FUNCTION TO DISPLAY PRODUCTS
-    function displayProducts(products) {
-        const container = document.getElementById('products-container');
-        container.innerHTML = '';
+        // ============================================
+        // SMART TECH STORE - HOME PAGE
+        // ============================================
         
-        products.forEach(product => {
-            const productCard = `
-                <div class="product-card">
-                    <i class="fas fa-${product.category === 'phone' ? 'mobile-alt' : 'clock'}"></i>
-                    <h3>${product.name}</h3>
-                    <p>${product.brand} • ${product.category}</p>
-                    <div class="gender-badge gender-${product.gender}">
-                        ${product.gender.charAt(0).toUpperCase() + product.gender.slice(1)}
-                    </div>
-                    <div class="product-price">$${product.price.toFixed(2)}</div>
-                    <div class="action-buttons">
-                        <button class="action-btn btn-cart" onclick="addToCart(${product.id})">
-                            <i class="fas fa-cart-plus"></i> Add to Cart
-                        </button>
-                        <button class="action-btn btn-details" onclick="showDetails(${product.id})">
-                            <i class="fas fa-info-circle"></i> Details
-                        </button>
-                    </div>
-                </div>
-            `;
-            container.innerHTML += productCard;
-        });
-    }
-    
-    // ADD THIS FUNCTION TO UPDATE FILTER BUTTONS
-    function updateFilterButtons(gender) {
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        
-        if (gender === 'all') {
-            document.querySelector('.filter-btn:nth-child(1)').classList.add('active');
-        } else if (gender === 'male') {
-            document.querySelector('.filter-btn:nth-child(2)').classList.add('active');
-        } else if (gender === 'female') {
-            document.querySelector('.filter-btn:nth-child(3)').classList.add('active');
-        } else if (gender === 'unisex') {
-            document.querySelector('.filter-btn:nth-child(4)').classList.add('active');
-        }
-    }
-    
-    // ADD THIS FUNCTION FOR FILTERING
-    function filterProducts(gender) {
-        const products = ProductManager.getAllProducts();
-        let filteredProducts;
-        
-        if (gender === 'all') {
-            filteredProducts = products;
-        } else {
-            filteredProducts = products.filter(p => p.gender === gender);
-        }
-        
-        displayProducts(filteredProducts);
-        updateFilterButtons(gender);
-    }
-    
-    async function addToCart(productId) {
-        const user = UserManager.getCurrentUser();
-        
-        if (!user) {
-            alert('Please login first to add items to cart!');
-            window.location.href = 'login.html';
-            return;
-        }
-        
-        const success = await CartManager.addToCart(user.id, productId, 1);
-        
-        if (success) {
-            alert('Product added to cart!');
-            if (typeof updateCartCount !== 'undefined') {
-                await updateCartCount();
-            }
+        const HomeApp = {
+            allProducts: [],
+            filteredProducts: [],
+            currentFilter: 'all',
             
-            // Animate cart button
-            const cartBtn = event.target.closest('.btn-cart');
-            if (cartBtn) {
-                cartBtn.innerHTML = '<i class="fas fa-check"></i> Added';
-                cartBtn.style.background = '#2ecc71';
+            init() {
+                this.loadProducts();
+                this.updateUserMenu();
+                this.updateCartCount();
+                this.checkLoggedInStatus();
+            },
+            
+            getStoreData() {
+                const data = localStorage.getItem('smart_tech_store_data');
+                return data ? JSON.parse(data) : { users: [], adminUsers: [], currentUser: null, currentAdmin: null };
+            },
+            
+            saveStoreData(data) {
+                localStorage.setItem('smart_tech_store_data', JSON.stringify(data));
+            },
+            
+            getAdminProducts() {
+                try {
+                    const productsData = localStorage.getItem('smart_tech_products');
+                    const imagesData = localStorage.getItem('smart_tech_product_images');
+                    
+                    const products = productsData ? JSON.parse(productsData) : [];
+                    const images = imagesData ? JSON.parse(imagesData) : {};
+                    
+                    // Only show validated products
+                    const validatedProducts = products.filter(p => p.validated === true);
+                    
+                    return validatedProducts.map(product => ({
+                        ...product,
+                        image: images[product.id] || null
+                    }));
+                } catch (error) {
+                    console.error('Error loading products:', error);
+                    return [];
+                }
+            },
+            
+            loadProducts() {
+                this.allProducts = this.getAdminProducts();
+                this.filteredProducts = [...this.allProducts];
+                this.displayProducts(this.allProducts);
+            },
+            
+            displayProducts(products) {
+                const container = document.getElementById('productsContainer');
                 
-                setTimeout(() => {
-                    cartBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add to Cart';
-                    cartBtn.style.background = '';
-                }, 1500);
+                if (products.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-box-open"></i>
+                            <h3>No products available</h3>
+                            <p>Check back later for new products!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = products.map(product => {
+                    const imageStyle = product.image 
+                        ? `background-image: url('${product.image}')`
+                        : `background: linear-gradient(135deg, ${product.category === 'phone' ? '#74b9ff, #0984e3' : '#a29bfe, #6c5ce7'})`;
+                    
+                    const stockStatus = product.stock_quantity === 0 ? 'Out of Stock' : 
+                                      product.stock_quantity < 10 ? 'Low Stock' : 'In Stock';
+                    const stockClass = product.stock_quantity === 0 ? 'stock-out' :
+                                     product.stock_quantity < 10 ? 'stock-low' : 'stock-good';
+                    
+                    const canAddToCart = product.stock_quantity > 0;
+                    const addToCartBtn = canAddToCart 
+                        ? `<button class="action-btn btn-cart" onclick="HomeApp.addToCart(${product.id})">
+                               <i class="fas fa-cart-plus"></i> Add to Cart
+                           </button>`
+                        : `<button class="action-btn btn-disabled" disabled>
+                               <i class="fas fa-cart-plus"></i> Out of Stock
+                           </button>`;
+                    
+                    return `
+                        <div class="product-card">
+                            <span class="stock-badge ${stockClass}">${stockStatus}</span>
+                            <div class="product-image" style="${imageStyle}">
+                                ${!product.image ? `<i class="fas fa-${product.category === 'phone' ? 'mobile-alt' : 'clock'}"></i>` : ''}
+                            </div>
+                            <div class="product-brand">${product.brand}</div>
+                            <h3>${product.name}</h3>
+                            <p>${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                            <div class="gender-badge gender-${product.gender}">
+                                ${product.gender.charAt(0).toUpperCase() + product.gender.slice(1)}
+                            </div>
+                            <div class="product-price">$${product.price.toFixed(2)}</div>
+                            <div class="action-buttons">
+                                ${addToCartBtn}
+                                <button class="action-btn btn-details" onclick="HomeApp.showDetails(${product.id})">
+                                    <i class="fas fa-info-circle"></i> Details
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            },
+            
+            filterProducts(gender) {
+                this.currentFilter = gender;
+                
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                event.target.classList.add('active');
+                
+                if (gender === 'all') {
+                    this.filteredProducts = [...this.allProducts];
+                } else {
+                    this.filteredProducts = this.allProducts.filter(p => p.gender === gender);
+                }
+                
+                this.displayProducts(this.filteredProducts);
+            },
+            
+            addToCart(productId) {
+                const storeData = this.getStoreData();
+                const user = storeData.currentUser;
+                
+                if (!user) {
+                    if (confirm('Please login first to add items to cart. Go to login page?')) {
+                        window.location.href = 'login.html';
+                    }
+                    return;
+                }
+                
+                const product = this.allProducts.find(p => p.id === productId);
+                if (!product) {
+                    alert('Product not found');
+                    return;
+                }
+                
+                if (product.stock_quantity <= 0) {
+                    alert('This product is out of stock');
+                    return;
+                }
+                
+                let cart = storeData.carts?.[user.id];
+                if (!cart) {
+                    cart = {
+                        items: [],
+                        item_count: 0,
+                        total_amount: 0
+                    };
+                    if (!storeData.carts) storeData.carts = {};
+                }
+                
+                const existingItem = cart.items.find(item => item.product_id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.items.push({
+                        product_id: productId,
+                        product_name: product.name,
+                        price: product.price,
+                        quantity: 1,
+                        category: product.category,
+                        gender: product.gender,
+                        brand: product.brand,
+                        image: product.image
+                    });
+                }
+                
+                cart.item_count = cart.items.reduce((total, item) => total + item.quantity, 0);
+                cart.total_amount = cart.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+                
+                storeData.carts[user.id] = cart;
+                this.saveStoreData(storeData);
+                
+                this.updateCartCount();
+                
+                // Animate button
+                const btn = event.target.closest('.btn-cart');
+                if (btn) {
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    btn.style.background = '#2ecc71';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.background = '';
+                    }, 1500);
+                }
+                
+                alert(`${product.name} added to cart!`);
+            },
+            
+            showDetails(productId) {
+                const product = this.allProducts.find(p => p.id === productId);
+                if (product) {
+                    const features = product.features?.length > 0 
+                        ? product.features.join(', ') 
+                        : 'No features listed';
+                    
+                    alert(`
+📱 ${product.name}
+🏷️ Brand: ${product.brand}
+📊 Category: ${product.category}
+👤 Gender: ${product.gender}
+💰 Price: $${product.price.toFixed(2)}
+📦 Stock: ${product.stock_quantity} units
+
+Description:
+${product.description}
+
+Features:
+${features}
+                    `);
+                }
+            },
+            
+            updateUserMenu() {
+                const userMenu = document.getElementById('userMenu');
+                const storeData = this.getStoreData();
+                const user = storeData.currentUser;
+                const admin = storeData.currentAdmin;
+                
+                if (user) {
+                    userMenu.innerHTML = `
+                        <span style="color: white; margin-right: 10px;">👤 ${user.name.split(' ')[0]}</span>
+                        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+                        <a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a>
+                        <a href="#" onclick="HomeApp.logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    `;
+                } else if (admin) {
+                    userMenu.innerHTML = `
+                        <span style="color: white; margin-right: 10px;">🛡️ ${admin.name.split(' ')[0]}</span>
+                        <a href="admin-dashboard.html"><i class="fas fa-shield-alt"></i> Admin</a>
+                        <a href="#" onclick="HomeApp.logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    `;
+                } else {
+                    userMenu.innerHTML = `
+                        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                    `;
+                }
+            },
+            
+            updateCartCount() {
+                const cartCount = document.getElementById('cartCount');
+                const storeData = this.getStoreData();
+                const user = storeData.currentUser;
+                
+                if (!user || !storeData.carts || !storeData.carts[user.id]) {
+                    cartCount.textContent = '0';
+                    return;
+                }
+                
+                const cart = storeData.carts[user.id];
+                cartCount.textContent = cart.item_count || '0';
+            },
+            
+            checkLoggedInStatus() {
+                const storeData = this.getStoreData();
+                const alertBox = document.getElementById('loggedInAlert');
+                const messageEl = document.getElementById('loggedInMessage');
+                
+                if (storeData.currentUser) {
+                    messageEl.innerHTML = `You are logged in as <strong>${storeData.currentUser.name}</strong> (Customer)`;
+                    alertBox.style.display = 'flex';
+                } else if (storeData.currentAdmin) {
+                    messageEl.innerHTML = `You are logged in as <strong>${storeData.currentAdmin.name}</strong> (Administrator)`;
+                    alertBox.style.display = 'flex';
+                } else {
+                    alertBox.style.display = 'none';
+                }
+            },
+            
+            goToDashboard() {
+                const storeData = this.getStoreData();
+                if (storeData.currentAdmin) {
+                    window.location.href = 'admin-dashboard.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            },
+            
+            logout() {
+                const storeData = this.getStoreData();
+                storeData.currentUser = null;
+                storeData.currentAdmin = null;
+                this.saveStoreData(storeData);
+                window.location.reload();
             }
-        } else {
-            alert('Failed to add product to cart.');
-        }
-    }
-    
-    // ADD THIS FUNCTION FOR PRODUCT DETAILS
-    function showDetails(productId) {
-        window.location.href = `product-details.html?id=${productId}`;
-    }
-</script>
+        };
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            HomeApp.init();
+        });
+    </script>
 </body>
 </html>
